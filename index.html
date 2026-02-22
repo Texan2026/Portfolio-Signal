@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Portfolio Signal" />
+  <title>Portfolio Signal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #1a1a1a;
+      --paper: #faf8f4;
+      --rule: #d8d0c4;
+      --accent: #1a6b2f;
+      --accent-light: #eef7f0;
+      --accent-mid: #2d8a47;
+      --muted: #6b6560;
+      --red: #b02020;
+      --mono: 'IBM Plex Mono', monospace;
+      --serif: 'Playfair Display', Georgia, serif;
+      --body: 'Source Serif 4', Georgia, serif;
+    }
+    body { background: var(--paper); color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+
+```
+.wrap { max-width: 720px; margin: 0 auto; padding: 36px 20px 80px; }
+
+/* MASTHEAD */
+.masthead { border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); padding: 16px 0 12px; margin-bottom: 28px; text-align: center; }
+.above-fold { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; flex-wrap: wrap; gap: 4px; }
+.newspaper-name { font-family: var(--serif); font-size: clamp(38px, 8vw, 68px); font-weight: 900; line-height: 1; letter-spacing: -2px; }
+.newspaper-name em { color: var(--accent); font-style: italic; }
+.tagline { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+.meta-strip { border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; padding: 8px 0 0; margin-top: 12px; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); flex-wrap: wrap; gap: 8px; }
+.refresh-btn { background: var(--accent); color: #fff; border: none; padding: 7px 16px; font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: background .15s; }
+.refresh-btn:hover:not(:disabled) { background: #145a27; }
+.refresh-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+/* SUMMARY LEDE */
+.lede { background: var(--accent-light); border-left: 4px solid var(--accent); padding: 18px 22px; margin-bottom: 32px; border-radius: 0 4px 4px 0; }
+.lede-label { font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-mid); margin-bottom: 8px; font-weight: 500; }
+.lede-text { font-family: var(--body); font-size: 17px; line-height: 1.65; font-style: italic; color: #222; }
+
+/* COMPANY CARDS */
+.company-card { background: #fff; border: 1px solid var(--rule); border-radius: 6px; margin-bottom: 20px; overflow: hidden; transition: box-shadow .15s; }
+.company-card:hover { box-shadow: 0 2px 14px rgba(0,0,0,.08); }
+
+.company-header { display: flex; align-items: center; gap: 14px; padding: 16px 22px 14px; border-bottom: 1px solid #f0ece4; }
+.company-logo { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .04em; flex-shrink: 0; text-transform: uppercase; }
+.company-name { font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1.1; }
+.company-category { font-family: var(--mono); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+
+.story-block { padding: 16px 22px 18px; }
+.story-block + .story-block { border-top: 1px dashed var(--rule); }
+.story-hed { font-family: var(--serif); font-size: 18px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+.story-body { font-family: var(--body); font-size: 15px; line-height: 1.75; color: #3a3530; }
+.story-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.tag { font-family: var(--mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; background: var(--accent-light); color: var(--accent-mid); border: 1px solid #b8dcc4; padding: 2px 8px; border-radius: 2px; }
+
+/* SECTION DIVIDERS */
+.section-head { display: flex; align-items: center; gap: 12px; margin: 36px 0 18px; }
+.section-icon { width: 30px; height: 30px; background: var(--ink); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+.section-label { font-family: var(--mono); font-size: 11px; letter-spacing: .25em; text-transform: uppercase; font-weight: 500; white-space: nowrap; }
+.section-line { flex: 1; height: 2px; background: var(--ink); }
+
+/* STATUS */
+.next-badge { background: var(--accent-light); border: 1px solid #b8dcc4; border-radius: 4px; padding: 10px 16px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-mid); text-align: center; margin-bottom: 24px; }
+.error-strip { background: #fff5f5; border: 1px solid #f0c0c0; border-left: 4px solid var(--red); padding: 14px 18px; font-size: 15px; color: var(--red); margin: 16px 0; border-radius: 0 4px 4px 0; }
+.loading-wrap { padding: 60px 0; text-align: center; }
+.loading-hed { font-family: var(--serif); font-size: 24px; font-style: italic; margin-bottom: 10px; }
+.loading-sub { font-family: var(--mono); font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); animation: blink 1.4s ease infinite; }
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:.2} }
+
+/* SETUP BOX */
+.setup-box { background: #fff; border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0; padding: 22px 26px; margin-bottom: 28px; }
+.setup-title { font-family: var(--mono); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-mid); margin-bottom: 8px; font-weight: 500; }
+.setup-desc { font-size: 14px; line-height: 1.6; color: #444; margin-bottom: 14px; }
+.setup-desc a { color: var(--accent); }
+.key-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.key-input { flex: 1; min-width: 180px; padding: 9px 12px; font-family: var(--mono); font-size: 12px; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); color: var(--ink); outline: none; }
+.key-input:focus { border-color: var(--accent); }
+.key-btn { background: var(--accent); color: #fff; border: none; padding: 9px 18px; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; border-radius: 4px; }
+.key-btn:hover { background: #145a27; }
+.key-saved { font-family: var(--mono); font-size: 10px; color: var(--accent-mid); letter-spacing: .1em; text-transform: uppercase; margin-top: 8px; display: none; }
+
+/* SKIPPED COMPANIES */
+.skipped { margin: 32px 0 0; padding-top: 24px; border-top: 1px solid var(--rule); }
+.skipped-label { font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.skipped-list { font-family: var(--mono); font-size: 11px; color: var(--muted); line-height: 1.9; }
+
+/* FOOTER */
+.footer { border-top: 2px solid var(--rule); margin-top: 48px; padding-top: 14px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); flex-wrap: wrap; gap: 8px; }
+
+#content { display: none; }
+```
+
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- MASTHEAD -->
+
+  <header class="masthead">
+    <div class="above-fold">
+      <span>Feb 21, 2026 · Edition #1</span>
+      <span>Portfolio Intelligence Digest</span>
+      <span>Weekly · Product &amp; Growth</span>
+    </div>
+    <div class="newspaper-name">Portfolio <em>Signal</em></div>
+    <div class="tagline">Weekly News Digest — Companies That Matter</div>
+    <div class="meta-strip">
+      <span id="today-label">Loading…</span>
+      <span id="coverage-label">Covering 12 of 70 companies with relevant news</span>
+      <button class="refresh-btn" id="refresh-btn" onclick="fetchFresh()" disabled>↻ Refresh</button>
+    </div>
+  </header>
+
+  <!-- API KEY SETUP -->
+
+  <div class="setup-box" id="setup-box" style="display:none">
+    <div class="setup-title">One-time Setup for Live Refresh</div>
+    <p class="setup-desc">To refresh with live news next week, enter your Anthropic API key. Stored only in your browser — never shared.<br>Get one free at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a>.</p>
+    <div class="key-row">
+      <input class="key-input" type="password" id="api-key-input" placeholder="sk-ant-api03-…" />
+      <button class="key-btn" onclick="saveKey()">Save Key</button>
+    </div>
+    <div class="key-saved" id="key-saved">✓ Key saved</div>
+  </div>
+
+  <div id="next-badge" class="next-badge" style="display:none"></div>
+  <div id="error-state" class="error-strip" style="display:none"></div>
+  <div id="loading-state" class="loading-wrap" style="display:none">
+    <div class="loading-hed">Scanning the wire…</div>
+    <div class="loading-sub">Searching news for all portfolio companies</div>
+  </div>
+
+  <!-- DIGEST CONTENT -->
+
+  <div id="content">
+
+```
+<!-- LEDE -->
+<div class="lede">
+  <div class="lede-label">This Week in Brief</div>
+  <div class="lede-text">A strong earnings week for the portfolio's largest public names — Rubrik, monday.com, Five9, Equinix, and Dropbox all reported — with the cybersecurity AI theme dominating, led by Rubrik Agent Cloud's GA launch and Abnormal AI's discovery of a major new phishing platform targeting enterprise credentials.</div>
+</div>
+
+<!-- SECTION: CYBERSECURITY -->
+<div class="section-head">
+  <div class="section-icon">🛡</div>
+  <div class="section-label">Cybersecurity</div>
+  <div class="section-line"></div>
+</div>
+
+<!-- RUBRIK -->
+<div class="company-card">
+  <div class="company-header">
+    <div class="company-logo" style="background:#e8f4ee;color:#1a6b2f;">RBK</div>
+    <div>
+      <div class="company-name">Rubrik</div>
+      <div class="company-category">Data Security · NYSE: RBRK</div>
+    </div>
+  </div>
+  <div class="story-block">
+    <div class="story-hed">Agent Cloud Goes GA — AI Governance Layer for Enterprise LLMs</div>
+    <p class="story-body">Rubrik launched Agent Cloud into general availability on Feb 19, providing security and governance between enterprise apps, AI agents, and their LLMs. Features include continuous monitoring, policy enforcement, blast-radius mapping, and "Agent Rewind" rollback. Integrates with Amazon Bedrock AgentCore.</p>
+    <div class="story-tags"><span class="tag">AI/ML</span><span class="tag">Launch</span><span class="tag">Cloud</span></div>
+  </div>
+  <div class="story-block">
+    <div class="story-hed">Q3 FY2026: $1.35B ARR (+34%), First-Ever Non-GAAP Profit</div>
+    <p class="story-body">Subscription ARR hit $1.35B with revenue of $336M (+52% YoY). First-ever non-GAAP net income of $0.10/share crushed estimates of a $0.17 loss. Free cash flow of $77M. Stock surged 13% on the print. Full-year ARR guidance stands at $1.44B.</p>
+    <div class="story-tags"><span class="tag">Earnings</span><span class="tag">Growth</span></div>
+  </div>
+  <div class="story-block">
+    <div class="story-hed">Jesse Green Named CRO; McLaren F1 Partnership Signed</div>
+    <p class="story-body">Jesse Green, previously President of Rubrik Americas, was promoted to Chief Revenue Officer effective Feb 6. Separately, Rubrik became an official partner of the McLaren Mastercard F1 and Arrow McLaren IndyCar teams in a multi-year brand deal announced Jan 28.</p>
+    <div class="story-tags"><span class="tag">Leadership</span><span class="tag">Growth</span></div>
+  </div>
+</div>
+
+<!-- ABNORMAL AI -->
+<div class="company-card">
+  <div class="company-header">
+    <div class="company-logo" style="background:#fef3ec;color:#c45c0a;">ABN</div>
+    <div>
+      <div class="company-name">Abnormal AI</div>
+      <div class="company-category">Email Security · Private</div>
+    </div>
+  </div>
+  <div class="story-block">
+    <div class="story-hed">Researchers Expose "Starkiller" Phishing Kit Targeting Enterprise Credentials</div>
+    <p class="story-body">Abnormal AI researchers published findings on Starkiller, a subscription-based phishing platform sold by a group called Jinkusu. Instead of fake login pages, it proxies live Microsoft, Google, and Apple login pages in real time — bypassing MFA and capturing credentials as they pass through. The report warns this reflects a broader shift toward "commoditized, enterprise-style cybercrime tooling."</p>
+    <div class="story-tags"><span class="tag">Research</span><span class="tag">Security</span><span class="tag">Threat Intel</span></div>
+  </div>
+</div>
+
+<!-- THREATLOCKER -->
+<div class="company-card">
+  <div class="company-header">
+    <div class="company-logo" style="background:#eef0fe;color:#3a4bbf;">TL</div>
+    <div>
+      <div class="company-name">ThreatLocker</div>
+      <div class="company-category">Zero Trust Endpoint · Private</div>
+    </div>
+  </div>
+  <div class="story-block">
+    <div class="story-hed">Zero Trust World 2026 Lineup Announced — March 4–6, Orlando</div>
+    <p class="story-body">ThreatLocker announced its annual Zero Trust World conference speakers, including Adam Savage, Linus Sebastian of Linus Tech Tips, National Geographic's Jason Silva, and hacker Jakoby. The 2026 event includes a live $5K PC hacking challenge on the show floor. ThreatLocker now protects over 70,000 organizations worldwide.</p>
+    <div class="story-tags"><span class="tag">Event</span><span class="tag">Community</span></div>
+  </div>
+</div>
+
+<!-- TAILSCALE -->
+<div class="company-card">
+  <div class="company-header">
+    <div class="company-logo" style="background:#f0f4fe;color:#2150b8;">TSC</div>
+    <div>
+      <div class="company-name">Tailscale</div>
+      <div class="company-category">Zero Trust Networking · Private</div>
+    </div>
+  </div>
+  <div class="story-block">
+    <div class="story-hed">Aperture Launches in Alpha — LLM Session Security for AI Agents</div>
+    <p class="story-body">Tailscale launched Aperture in alpha, a new product that secures and monitors LLM sessions and AI agent traffic within a Tailnet. February updates also made Tailscale Services generally available (decoupling apps from host devices), added GCS log streaming, workload identity federation for GitHub Actions and GitLab CI, and improved Kubernetes Operator egress proxy capabilities.</p>
+    <div class="story-tags"><span class="tag">AI/ML</span><span class="tag">Launch</span><span class="tag">Product</span></div>
+  </div>
+</div>
+
+<!-- SECTION: WORK PLATFORMS & PRODUCTIVITY -->
+<div class="section-head">
+  <div class="section-icon">💼</div>
+  <div class="section-label">Work Platforms &amp; Productivity</div>
+  <div class="section-line"></div>
+</div>
+
+<!-- MONDAY.COM -->
+<div class="company-card">
+  <div class="company-header">
+    <div class="company-logo" style="background:#fff0f5;color:#c0135a;">MON</div>
+    <div>
+      <div class="company-name">monday.com</div>
+      <div class="company-category">Work Platform · NASDAQ: MNDY</div>
+    </div>
+  </div>
+  <div class="story-block">
+    <div class="story-hed">FY2025 Revenue Hits $1.23B (+27%); AI Product "Monday Vibe" Breaks $1M ARR in 10 Weeks</div>
+    <p class="story-body">Q4 revenue of $333.9M (+25% YoY) beat estimates of $329.5M, and non-GAAP EPS of $1.04 exceeded the $0.91 forecast. Monday Vibe — an AI creative product — surpassed $1M ARR faster than any product in company history. Enterprise momentum strong: customers >$500K ARR grew 74% YoY. Stock dropped 17% on conservative FY2026 guidance of $1.45–1.46B (vs. $1.48B consensus), citing SMB softness and the decision to pull previously shared 2027 targets amid AI uncertainty.</p>
+    <div class="story-tags"><span class="tag">Earnings</span><span class="tag">AI/ML</span><span class="tag">Enterprise</span></div>
+  </div>
+</div>
+
+<!-- DROPBOX -->
+<div class="company-card">
+  <div class="company-header">
+    <div class="company-logo" style="background:#eaf4ff;color:#0061fe;">DBX</div>
+    <div>
+      <div class="company-name">Dropbox</div>
+      <div class="company-category">Cloud Storage / AI · NASDAQ: DBX</div>
+    </div>
+  </div>
+  <div class="story-block">
+    <div class="story-hed">Q4 Misses on EPS; Bets Growth on "Dash and Dropbox" AI Layer</div>
+    <p class="story-body">Dropbox reported Q4 EPS of $0.43, missing the $0.66 consensus — shares fell ~1% to near 52-week lows. The company's strategic focus for 2026 is "Dash and Dropbox," embedding AI-powered semantic search, chat, and content organization directly into Teams plans. New CFO Ross joins as Tim Regan departs. 2026 goal: return Teams to positive net license growth while scaling the Dash AI opportunity.</p>
+    <div class="story-tags"><span class="tag">Earnings</span><span class="tag">AI/ML</span><span class="tag">Product</span></div>
+  </div>
+</div>
+
+<!-- ICERTIS -->
+<div class="company-card">
+  <div class="company-header">
+    <div class="company-logo" style="background:#f5f0fe;color:#6b21a8;">ICE</div>
+    <div>
+      <div class="company-name">Icertis</div>
+      <div class="company-category">Contract Intelligence · Private (SoftBank-backed)</div>
+    </div>
+  </div>
+  <div class="story-block">
+    <div class="story-hed">Exploring $5B Sale; Goldman Sachs Engaged</div>
+    <p class="story-body">Bloomberg reported Feb 11 that Icertis is working with Goldman Sachs on a potential sale valuing the company at up to $5B. Buyout firms have shown preliminary interest. Icertis provides AI-powered contract lifecycle management software and is backed by SoftBank.</p>
+    <div class="story-tags"><span class="tag">M&A</span><span class="tag">Funding</span></div>
+  </div>
+</div>
+
+<!-- QUICKBASE -->
+<div class="company-card">
+  <div class="company-header">
+    <div class="company-logo" style="background:#fff7ec;color:#c26c00;">QB</div>
+    <div>
+      <div class="company-name">Quickbase</div>
+      <div class="company-category">Low-Code Platform · Private</div>
+    </div>
+  </div>
+  <div class="story-block">
+    <div class="story-hed">Juiced Technologies Acquisition Rolls Out Add-Ons in Q1 2026</div>
+    <p class="story-body">Quickbase's acquisition of Juiced Technologies (announced Dec 2025) is now executing: the first six Juiced add-ons are rolling out to customers in Q1 2026. The Jusas brothers, who founded Juiced, join Quickbase's presales and platform operations teams. Quickbase serves 12,000+ organizations worldwide.</p>
+    <div class="story-tags"><span class="tag">M&A</span><span class="tag">Product</span></div>
+  </div>
+</div>
+
+<!-- SECTION: INFRASTRUCTURE & OBSERVABILITY -->
+<div class="section-head">
+  <div class="section-icon">🏗</div>
+  <div class="section-label">Infrastructure &amp; Observability</div>
+  <div class="section-line"></div>
+</div>
+
+<!-- EQUINIX -->
+<div class="company-card">
+  <div class="company-header">
+    <div class="company-logo" style="background:#fff0ec;color:#c73d12;">EQX</div>
+    <div>
+      <div class="company-name">Equinix</div>
+      <div class="company-category">Digital Infrastructure · NASDAQ: EQIX</div>
+    </div>
+  </div>
+  <div class="story-block">
+    <div class="story-hed">Record Bookings and Strong 2026 Outlook on AI Infrastructure Demand</div>
+    <p class="story-body">Q4 2025 revenue was $2.4B (+7% normalized), with MRR up 10% YoY and Annualized Gross Bookings hitting $1.6B for 2025 — up 27%, with Q4 bookings alone up 42% YoY. Equinix added 4,300 net cabinets in Q4, the strongest quarterly increase in three years. 2026 guidance: revenue growth of 9–10%, AFFO per share growth of 8–10%, dividend raised 10%, and $3.7–4.2B in capex to meet AI-driven demand. CEO Adaire Fox-Martin emphasized Equinix's role as a key enabler of distributed AI workloads at the edge.</p>
+    <div class="story-tags"><span class="tag">Earnings</span><span class="tag">AI/ML</span><span class="tag">Infrastructure</span></div>
+  </div>
+</div>
+
+<!-- LOGICMONITOR -->
+<div class="company-card">
+  <div class="company-header">
+    <div class="company-logo" style="background:#eefafe;color:#0a7a9e;">LGM</div>
+    <div>
+      <div class="company-name">LogicMonitor</div>
+      <div class="company-category">AI Observability · Private</div>
+    </div>
+  </div>
+  <div class="story-block">
+    <div class="story-hed">New President of Field Operations; CEO Speaks at Davos on AI Resilience</div>
+    <p class="story-body">LogicMonitor appointed John Grosshans as President of Field Operations, unifying global sales, marketing, customer success, and partnerships under AI-first observability leadership. CEO Christina Kosmowski represented the company at Davos 2026, speaking on trust, resilience, and enterprise AI scaling. The company also recently unveiled Edwin AI advancements, Dynamic Service Insights, and simplified pricing.</p>
+    <div class="story-tags"><span class="tag">Leadership</span><span class="tag">AI/ML</span><span class="tag">Growth</span></div>
+  </div>
+</div>
+
+<!-- SECTION: CUSTOMER EXPERIENCE & CX -->
+<div class="section-head">
+  <div class="section-icon">🎧</div>
+  <div class="section-label">Customer Experience</div>
+  <div class="section-line"></div>
+</div>
+
+<!-- FIVE9 -->
+<div class="company-card">
+  <div class="company-header">
+    <div class="company-logo" style="background:#f0fef4;color:#166534;">FV9</div>
+    <div>
+      <div class="company-name">Five9</div>
+      <div class="company-category">Contact Center AI · NASDAQ: FIVN</div>
+    </div>
+  </div>
+  <div class="story-block">
+    <div class="story-hed">Record 2025 Revenue of $1.15B; Enterprise AI Segment Surges 50%</div>
+    <p class="story-body">Five9 reported record 2025 revenue of $1.15B (+10% YoY) with its Enterprise AI segment growing 50% and subscriptions up 12%. Q4 revenue of $300.3M beat estimates of $298.3M with a 26% adjusted EBITDA margin. A new CEO is steering an AI-first customer experience strategy. FY2026 revenue guidance of ~$1.25B surpassed Wall Street expectations. Stock was up 13% on Feb 20.</p>
+    <div class="story-tags"><span class="tag">Earnings</span><span class="tag">AI/ML</span><span class="tag">Growth</span></div>
+  </div>
+</div>
+
+<!-- SKIPPED COMPANIES -->
+<div class="skipped">
+  <div class="skipped-label">No material news this week — monitoring continues</div>
+  <div class="skipped-list">
+    Riverbed Technology · Retool · Postman · Grip Security · ProcessUnity · TXOne Networks · Oleria · TierPoint · Anunta Tech · TechDemocracy · Nokod Security · UST · LogRocket · Temporal Technologies · Trace3 · Tessell · GTB Technologies · Tidal Cyber · Ellucian · Secret Double Octopus · Monokee · Kentik · Morpheus Data · Stamus Networks · Thinkst · Telenor Group · TigerConnect · Tenzo · TransVoyant · TrueContext · Styra · Traefik Labs · Token Security · TravelBank · Capsifi · Scality · Census · TrainingPros · Typeface · Seven AI · MixMode · TruU · Workspot · PCCW Global · Tenchi Security · Tenor · CyberGRX · HelloSign · The Media Trust · SCYTHE · ChaosSearch · Modal Learning · ThinkCompany · TUVIS · BGIS · CyberIAM Holdings · Kount · Sakon · Sassafras Software · Synology · PageTiger · Totem Solutions · Tech-Gofer
+  </div>
+</div>
+```
+
+  </div><!-- /content -->
+
+  <footer class="footer">
+    <span>Portfolio Signal · Weekly Briefing</span>
+    <span id="footer-note">Edition #1 · Feb 21, 2026</span>
+  </footer>
+</div>
+
+<script>
+const STORAGE_KEY = "portfolio-signal-v1";
+
+window.addEventListener("DOMContentLoaded", () => {
+  document.getElementById("today-label").textContent = new Date().toLocaleDateString("en-US", {
+    weekday:"long", month:"long", day:"numeric", year:"numeric"
+  });
+
+  // Check stored state
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (stored?.fetchedDate) {
+      const daysLeft = getDaysLeft(stored.fetchedDate);
+      updateRefreshUI(daysLeft, stored.edition || 1);
+      return;
+    }
+  } catch {}
+
+  // First load — show baked-in content, enable refresh setup
+  document.getElementById("content").style.display = "block";
+  updateRefreshUI(getDaysLeft("2026-02-21"), 1);
+
+  const key = localStorage.getItem("portfolio-signal-apikey");
+  if (!key) document.getElementById("setup-box").style.display = "block";
+});
+
+function getDaysLeft(dateStr) {
+  if (!dateStr) return 0;
+  const next = new Date(dateStr);
+  next.setDate(next.getDate() + 7);
+  return Math.max(0, Math.ceil((next - new Date()) / 86400000));
+}
+
+function updateRefreshUI(daysLeft, edition) {
+  document.getElementById("content").style.display = "block";
+  const btn = document.getElementById("refresh-btn");
+  const badge = document.getElementById("next-badge");
+  document.getElementById("footer-note").textContent = `Edition #${edition} · Feb 21, 2026`;
+
+  if (daysLeft > 0) {
+    btn.textContent = `Next in ${daysLeft}d`;
+    btn.disabled = true;
+    badge.textContent = `✓ Current — next edition available in ${daysLeft} day${daysLeft !== 1 ? "s" : ""}`;
+    badge.style.display = "block";
+  } else {
+    btn.textContent = "↻ Refresh Now";
+    btn.disabled = false;
+    badge.style.display = "none";
+  }
+}
+
+function saveKey() {
+  const val = document.getElementById("api-key-input").value.trim();
+  if (!val.startsWith("sk-")) { alert("Doesn't look like a valid Anthropic API key (should start with sk-ant-…)"); return; }
+  localStorage.setItem("portfolio-signal-apikey", val);
+  document.getElementById("key-saved").style.display = "block";
+}
+
+async function fetchFresh() {
+  const apiKey = localStorage.getItem("portfolio-signal-apikey");
+  if (!apiKey) {
+    document.getElementById("setup-box").style.display = "block";
+    document.getElementById("setup-box").scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+
+  document.getElementById("loading-state").style.display = "block";
+  document.getElementById("content").style.display = "none";
+  document.getElementById("error-state").style.display = "none";
+  document.getElementById("refresh-btn").disabled = true;
+  document.getElementById("refresh-btn").textContent = "Fetching…";
+
+  const companies = [
+    "Rubrik (RBRK)", "Abnormal AI", "ThreatLocker", "Monday.com (MNDY)", "Riverbed Technology",
+    "LogicMonitor", "Retool", "Postman", "Grip Security", "ProcessUnity", "TXOne Networks",
+    "Oleria", "TierPoint", "Dropbox (DBX)", "Anunta Tech", "TechDemocracy", "Icertis",
+    "Quickbase", "Nokod Security", "UST", "LogRocket", "Temporal Technologies", "Trace3",
+    "Tessell", "GTB Technologies", "Tidal Cyber", "Ellucian", "Secret Double Octopus",
+    "Monokee", "Kentik", "Morpheus Data", "Stamus Networks", "Thinkst", "Telenor Group",
+    "TigerConnect", "Tenzo", "TransVoyant", "TrueContext Corp", "Styra", "Traefik Labs",
+    "Token Security", "TravelBank", "Capsifi", "Scality", "Census", "TrainingPros",
+    "Typeface", "Seven AI", "Tabnine", "MixMode", "Tailscale", "TruU", "Workspot",
+    "PCCW Global", "Tenchi Security", "CyberGRX", "HelloSign", "The Media Trust",
+    "SCYTHE", "ChaosSearch", "Modal Learning", "ThinkCompany", "TUVIS", "BGIS",
+    "CyberIAM Holdings", "Kount", "Sakon", "Sassafras Software", "Synology",
+    "Equinix (EQIX)", "Five9 (FIVN)"
+  ];
+
+  const prompt = `You are a portfolio intelligence analyst. Search the web for news in the PAST 7 DAYS for the following portfolio companies. Focus ONLY on product launches, growth milestones, funding, earnings, partnerships, and leadership changes. Skip companies with no meaningful news.
+
+Companies: ${companies.join(", ")}
+
+Format your response as follows:
+- Group stories by company
+- For each company with news: write COMPANY: [Name] on its own line, then a headline (under 12 words), then 2-3 sentence summary
+- Skip companies with no relevant news in the past 7 days
+- End with a SKIPPED: section listing company names with no news
+- Start with a one sentence SUMMARY of the week's biggest story across all companies
+
+Be specific with numbers and dates. Focus on what's timely and actionable. Omit fluff.`;
+
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": apiKey,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true"
+      },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 2000,
+        tools: [{ type: "web_search_20250305", name: "web_search" }],
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const text = (data.content || []).map(b => b.type === "text" ? b.text : "").join("\n");
+
+    // Store refresh timestamp
+    const stored = { fetchedDate: new Date().toISOString().slice(0, 10), edition: 2, rawText: text };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(stored)); } catch {}
+
+    // Inject raw AI output into a readable block
+    document.getElementById("loading-state").style.display = "none";
+    document.getElementById("content").style.display = "block";
+
+    // Re-render as simple formatted output inside the lede
+    const lede = document.querySelector(".lede-text");
+    lede.textContent = "Live refresh complete. Digest updated below.";
+    lede.style.fontStyle = "normal";
+
+    // Insert the raw text into a pre-formatted readable block
+    const rawBlock = document.createElement("div");
+    rawBlock.style.cssText = "font-family:'Source Serif 4',Georgia,serif;font-size:15px;line-height:1.8;color:#3a3530;margin-top:20px;white-space:pre-wrap;";
+    rawBlock.textContent = text;
+    document.getElementById("content").insertBefore(rawBlock, document.querySelector(".section-head"));
+
+    updateRefreshUI(7, 2);
+  } catch (e) {
+    document.getElementById("loading-state").style.display = "none";
+    document.getElementById("content").style.display = "block";
+    const errEl = document.getElementById("error-state");
+    errEl.textContent = `⚠ Could not fetch: ${e.message}. Showing last edition.`;
+    errEl.style.display = "block";
+    updateRefreshUI(0, 1);
+  }
+}
+</script>
+
+</body>
+</html>
